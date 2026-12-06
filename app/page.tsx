@@ -3,16 +3,16 @@ import { ContactForm } from '@/components/contact-form'
 
 export default function Page() {
   const companyName = 'MozzaBot'
-  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'hello@mozzabot.com'
-  const availability = process.env.NEXT_PUBLIC_AVAILABILITY?.trim() || 'Monday – Friday, 9am – 6pm'
-  const replyTime = process.env.NEXT_PUBLIC_REPLY_TIME?.trim() || 'Replies within one business day'
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || '231046@langkawi.mrsm.edu.my'
+  const availability = process.env.NEXT_PUBLIC_AVAILABILITY?.trim() || 'All day Asar until Isyak Inshaallah'
+  const replyTime = process.env.NEXT_PUBLIC_REPLY_TIME?.trim() || 'Replies Inshaallah'
   const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim()
 
   return (
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-6 py-8 sm:px-10 lg:px-16 lg:py-12">
         <header className="flex items-center justify-between">
-          <a href="#top" className="flex items-center gap-3 text-sm font-semibold tracking-tight" aria-label={`${companyName} home`}>
+          <a href="https://mozzabot.vercel.app" className="flex items-center gap-3 text-sm font-semibold tracking-tight" aria-label={`${companyName} home`}>
             <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">{companyName.charAt(0).toUpperCase()}</span>
             {companyName}
           </a>
@@ -40,7 +40,7 @@ export default function Page() {
           </section>
         </div>
 
-        <footer className="flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between"><span>© 2026 {companyName}</span><span>Good work starts with a good question.</span></footer>
+        <footer className="flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between"><span>© 2023 {companyName}</span><span>Good work starts with a good question.</span></footer>
       </div>
     </main>
   )
