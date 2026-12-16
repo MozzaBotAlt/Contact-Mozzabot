@@ -1,5 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import Script from 'next/script'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -40,6 +41,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
+        <Script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W784S862" />
+        <Script id="google-tag-manager-data-layer">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        `}</Script>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

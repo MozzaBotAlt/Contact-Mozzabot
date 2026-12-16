@@ -153,6 +153,40 @@
   }
 }
 
+@keyframes intro-brand-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.intro-arrive {
+  animation: intro-brand-arrive 800ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.intro-brand-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #8db4ff;
+  box-shadow: 0 0 28px rgba(104, 158, 255, 0.12);
+  color: #8db4ff;
+  font-size: 19px;
+  font-weight: 700;
+  transform: skew(-8deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-arrive {
+    animation: none;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

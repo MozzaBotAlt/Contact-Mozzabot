@@ -57,11 +57,11 @@ function FloatingField({
           placeholder=" "
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="peer h-14 w-full rounded-xl border border-border bg-card px-4 pb-2 pt-6 text-sm text-foreground outline-none transition-colors placeholder:text-transparent focus:border-primary focus:ring-4 focus:ring-primary/10 aria-[invalid=true]:border-destructive"
+          className="peer h-14 w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 pb-2 pt-6 text-sm text-white outline-none transition-colors placeholder:text-transparent focus:border-[#8db4ff] focus:ring-4 focus:ring-[#8db4ff]/10 aria-[invalid=true]:border-destructive"
         />
         <label
           htmlFor={id}
-          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-muted-foreground transition-all peer-focus:top-3 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:text-primary peer-[:not(:placeholder-shown)]:top-3 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-xs"
+          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-white/50 transition-all peer-focus:top-3 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:text-[#8db4ff] peer-[:not(:placeholder-shown)]:top-3 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-xs"
         >
           {label}
         </label>
@@ -124,15 +124,15 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
             rows={5}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? 'message-error' : undefined}
-            className="peer min-h-36 w-full resize-y rounded-xl border border-border bg-card px-4 pb-3 pt-7 text-sm leading-6 text-foreground outline-none transition-colors placeholder:text-transparent focus:border-primary focus:ring-4 focus:ring-primary/10 aria-[invalid=true]:border-destructive"
+            className="peer min-h-36 w-full resize-y rounded-xl border border-white/10 bg-white/[0.035] px-4 pb-3 pt-7 text-sm leading-6 text-white outline-none transition-colors placeholder:text-transparent focus:border-[#8db4ff] focus:ring-4 focus:ring-[#8db4ff]/10 aria-[invalid=true]:border-destructive"
           />
-          <label htmlFor="message" className="pointer-events-none absolute left-4 top-5 text-sm text-muted-foreground transition-all peer-focus:top-3 peer-focus:text-xs peer-focus:text-primary peer-[:not(:placeholder-shown)]:top-3 peer-[:not(:placeholder-shown)]:text-xs">Your message</label>
+          <label htmlFor="message" className="pointer-events-none absolute left-4 top-5 text-sm text-white/50 transition-all peer-focus:top-3 peer-focus:text-xs peer-focus:text-[#8db4ff] peer-[:not(:placeholder-shown)]:top-3 peer-[:not(:placeholder-shown)]:text-xs">Your message</label>
         </div>
         {errors.message && <p id="message-error" className="text-xs text-destructive">{errors.message}</p>}
       </div>
       <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs leading-5 text-muted-foreground">We typically reply within one business day.</p>
-        <button type="submit" disabled={status === 'loading'} className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-medium text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-70">
+        <p className="text-xs leading-5 text-white/50">We typically reply within one business day.</p>
+        <button type="submit" disabled={status === 'loading'} className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#8db4ff] px-6 text-sm font-medium text-[#080f1d] transition-all hover:-translate-y-0.5 hover:bg-[#a9c5ff] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#8db4ff]/20 disabled:cursor-not-allowed disabled:opacity-70">
           {status === 'loading' ? <><Loader2 className="size-4 animate-spin" aria-hidden="true" />Sending...</> : <><Send className="size-4" aria-hidden="true" />Send message</>}
         </button>
       </div>
