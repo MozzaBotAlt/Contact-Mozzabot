@@ -1,6 +1,18 @@
 import { ArrowDown, ArrowUpRight, Clock3, Mail, MessageCircle } from 'lucide-react'
 import { ContactForm } from '@/components/contact-form'
 
+
+import GoogleTagManager from "./GoogleTagManager.tsx";
+
+function App() {
+  return (
+    <>
+      <GoogleTagManager />
+      {/* Your existing application */}
+    </>
+  );
+}
+
 export default function Page() {
   const companyName = 'MozzaBot'
   const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || '231046@langkawi.mrsm.edu.my'
@@ -10,12 +22,6 @@ export default function Page() {
 
   return (
     <main className="dark min-h-screen overflow-hidden bg-[#080f1d] text-[#f2f5ff]">
-      <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W784S862"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-      </script>
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[34rem] bg-[radial-gradient(ellipse_at_50%_30%,rgba(48,101,190,0.2),transparent_65%)]" aria-hidden="true" />
       <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col px-6 py-7 sm:px-10 lg:px-16 lg:py-10">
         <header className="flex items-center justify-between">
