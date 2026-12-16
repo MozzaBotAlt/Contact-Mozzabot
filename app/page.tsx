@@ -1,18 +1,6 @@
 import { ArrowDown, ArrowUpRight, Clock3, Mail, MessageCircle } from 'lucide-react'
 import { ContactForm } from '@/components/contact-form'
 
-
-import GoogleTagManager from "./GoogleTagManager.tsx";
-
-function App() {
-  return (
-    <>
-      <GoogleTagManager />
-      {/* Your existing application */}
-    </>
-  );
-}
-
 export default function Page() {
   const companyName = 'MozzaBot'
   const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || '231046@langkawi.mrsm.edu.my'
