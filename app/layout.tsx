@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
+import { GoogleAnalytics } from '@/components/google-analytics'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -34,6 +35,11 @@ export const viewport: Viewport = {
 }
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || 'GTM-W784S862'
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID?.trim()
+
+if (GA_MEASUREMENT_ID && !/^G-[A-Z0-9]+$/i.test(GA_MEASUREMENT_ID)) {
+  throw new Error('NEXT_PUBLIC_GA_ID must be a valid GA4 measurement ID (G-...).')
+}
 
 export default function RootLayout({
   children,
@@ -67,6 +73,9 @@ export default function RootLayout({
               />
             </noscript>
           </>
+        )}
+        {GA_MEASUREMENT_ID && (
+          <GoogleAnalytics measurementId={GA_MEASUREMENT_ID} />
         )}
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
